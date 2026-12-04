@@ -1,5 +1,5 @@
 name: genvalidity-bytestring
-version: '1.0.0.1'
+version: '1.0.0.2'
 synopsis: GenValidity support for ByteString
 category: Testing
 author: Tom Sydney Kerckhove

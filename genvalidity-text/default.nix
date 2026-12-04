@@ -4,7 +4,7 @@
 }:
 mkDerivation {
   pname = "genvalidity-text";
-  version = "1.0.0.1";
+  version = "1.0.0.2";
   src = ./.;
   libraryHaskellDepends = [
     base genvalidity QuickCheck random splitmix text validity-text

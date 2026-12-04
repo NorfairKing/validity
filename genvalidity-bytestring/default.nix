@@ -4,7 +4,7 @@
 }:
 mkDerivation {
   pname = "genvalidity-bytestring";
-  version = "1.0.0.1";
+  version = "1.0.0.2";
   src = ./.;
   libraryHaskellDepends = [
     base bytestring genvalidity QuickCheck splitmix validity-bytestring
