@@ -1,5 +1,5 @@
 { mkDerivation, base, bytestring, criterion, deepseq, genvalidity
-, genvalidity-criterion, hspec, lib, QuickCheck, random
+, genvalidity-criterion, hspec, lib, QuickCheck, splitmix
 , validity-bytestring
 }:
 mkDerivation {
@@ -7,7 +7,7 @@ mkDerivation {
   version = "1.0.0.1";
   src = ./.;
   libraryHaskellDepends = [
-    base bytestring genvalidity QuickCheck random validity-bytestring
+    base bytestring genvalidity QuickCheck splitmix validity-bytestring
   ];
   testHaskellDepends = [
     base bytestring deepseq genvalidity hspec QuickCheck

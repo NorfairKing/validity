@@ -22,6 +22,7 @@ library:
   - QuickCheck
   - genvalidity >=1.0
   - random
+  - splitmix
   - validity-text >=0.3
 
 tests:

@@ -1,4 +1,3 @@
-{-# LANGUAGE CPP #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
 module Data.GenValidity.ByteString where
@@ -10,7 +9,7 @@ import qualified Data.ByteString.Short as Short
 import Data.GenValidity
 import Data.Validity.ByteString ()
 import Data.Word (Word8)
-import System.Random as Random
+import qualified System.Random.SplitMix as SplitMix
 import Test.QuickCheck
 import Test.QuickCheck.Gen
 import Test.QuickCheck.Random
@@ -53,10 +52,7 @@ instance GenValid Short.ShortByteString where
   genValid = Short.pack <$> genValid
   shrinkValid = fmap Short.pack . shrinkValid . Short.unpack
 
-#if MIN_VERSION_random(1,3,0)
 splitQCGen :: QCGen -> (QCGen, QCGen)
-splitQCGen = Random.splitGen
-#else
-splitQCGen :: QCGen -> (QCGen, QCGen)
-splitQCGen = Random.split
-#endif
+splitQCGen (QCGen smgen) =
+  let (smgen1, smgen2) = SplitMix.splitSMGen smgen
+   in (QCGen smgen1, QCGen smgen2)

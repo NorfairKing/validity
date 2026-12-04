@@ -1,4 +1,3 @@
-{-# LANGUAGE CPP #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
 module Data.GenValidity.Text where
@@ -8,7 +7,8 @@ import qualified Data.Text as ST
 import qualified Data.Text.Internal.Lazy as LT
 import qualified Data.Text.Lazy as LT
 import Data.Validity.Text ()
-import System.Random as Random
+import System.Random (random)
+import qualified System.Random.SplitMix as SplitMix
 import Test.QuickCheck
 import Test.QuickCheck.Gen
 import Test.QuickCheck.Random
@@ -91,10 +91,7 @@ textAllCaps = ST.toUpper <$> genValid
 genSingleLineText :: Gen ST.Text
 genSingleLineText = genTextBy genNonLineSeparator
 
-#if MIN_VERSION_random(1,3,0)
 splitQCGen :: QCGen -> (QCGen, QCGen)
-splitQCGen = Random.splitGen
-#else
-splitQCGen :: QCGen -> (QCGen, QCGen)
-splitQCGen = Random.split
-#endif
+splitQCGen (QCGen smgen) =
+  let (smgen1, smgen2) = SplitMix.splitSMGen smgen
+   in (QCGen smgen1, QCGen smgen2)

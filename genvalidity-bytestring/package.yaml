@@ -22,7 +22,7 @@ library:
   - QuickCheck
   - validity-bytestring >=0.4
   - genvalidity >=1.0
-  - random
+  - splitmix
 
 tests:
   genvalidity-bytestring-test:

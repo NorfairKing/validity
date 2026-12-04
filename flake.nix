@@ -5,7 +5,8 @@
     extra-trusted-public-keys = "validity.cachix.org-1:CqZp6vt9ir3yB5f8GAtfkJxPZG8hKC5fhIdaQsf7eZE=";
   };
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-26.11";
+    nixpkgs-26_05.url = "github:NixOS/nixpkgs?ref=nixos-26.05";
     nixpkgs-25_11.url = "github:NixOS/nixpkgs?ref=nixos-25.11";
     nixpkgs-25_05.url = "github:NixOS/nixpkgs?ref=nixos-25.05";
     pre-commit-hooks.url = "github:cachix/pre-commit-hooks.nix";
@@ -25,6 +26,7 @@
   outputs =
     { self
     , nixpkgs
+    , nixpkgs-26_05
     , nixpkgs-25_11
     , nixpkgs-25_05
     , pre-commit-hooks
@@ -66,6 +68,7 @@
           backwardCompatibilityCheckFor = nixpkgs: (haskellPackagesFor nixpkgs).validityRelease;
           allNixpkgs = {
             inherit
+              nixpkgs-26_05
               nixpkgs-25_11
               nixpkgs-25_05;
           };
